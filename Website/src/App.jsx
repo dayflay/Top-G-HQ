@@ -41,14 +41,14 @@ function App() {
             <div className="card">
               <h3>Community</h3>
               <p>
-                A place for people to connect and interact.
+                
               </p>
             </div>
 
             <div className="card">
               <h3>Projects</h3>
               <p>
-                Showcase projects, games, and other creations.
+                
               </p>
             </div>
 
