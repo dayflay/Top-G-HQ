@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+}
+
+.navbar {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  background: #181818;
+  border-bottom: 1px solid #333;
+}
+
+.navbar h2 {
+  font-size: 24px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #aaa;
+}
+
+.hero {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #111, #292929);
+}
+
+.hero > p:first-child {
+  letter-spacing: 5px;
+  color: #aaa;
+}
+
+.hero h1 {
+  font-size: 70px;
+  margin: 15px 0;
+}
+
+.description {
+  max-width: 550px;
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 6px;
+  background: white;
+  color: #111;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+.about {
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about > p {
+  max-width: 650px;
+  margin: 0 auto 50px;
+  color: #aaa;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 280px;
+  padding: 30px;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #aaa;
+  line-height: 1.5;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #181818;
+  color: #777;
+}
