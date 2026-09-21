@@ -21,6 +21,7 @@ function App() {
 
           <p className="description">
             Welcome to the official UT Transfer Page.
+            
             This is the official process for transferring credits into the University of Tampa.
           </p>
 
