@@ -30,7 +30,7 @@ function App() {
         </section>
 
         <section id="about" className="about">
-          <h2>About Us</h2>
+          <h2>Information</h2>
 
           <p>
             This website is designed to help make the transfer process easier for you to understand the process for transferring classes into UT.
