@@ -64,7 +64,7 @@ function App() {
         </section>
 
         <footer id="contact">
-          <p>©University of Tampa</p>
+          <p>©The University of Tampa</p>
         </footer>
 
       </div>
