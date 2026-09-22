@@ -21,6 +21,7 @@ function App() {
 
           <p className="description">
             Welcome to the official UT Transfer Page.
+            
             This is the official process for transferring credits into the University of Tampa.
           </p>
 
@@ -30,7 +31,7 @@ function App() {
         </section>
 
         <section id="about" className="about">
-          <h2>About Us</h2>
+          <h2>Information</h2>
 
           <p>
             This website is designed to help make the transfer process easier for you to understand the process for transferring classes into UT.
@@ -63,7 +64,7 @@ function App() {
         </section>
 
         <footer id="contact">
-          <p>©University of Tampa</p>
+          <p>©The University of Tampa</p>
         </footer>
 
       </div>
