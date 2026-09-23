@@ -60,6 +60,9 @@ def extrapolate_data (transfer_form : str) -> dict :
             # Typically because a line is blank
             print(f'No Transfer Course Attribute {e}')
 
+            # If there is no transfer course we can guarantee there is no Equivalent course either, so skip to next transfer course
+            continue 
+
         try : 
             # Grab UT Course info
             UT_course_name = page_text_fields[f'UTampa Course Title ({i})']["/V"].strip()
@@ -93,3 +96,18 @@ print()
 for key in data.keys() : 
     print(f'{key} : {data[key]}')
 
+print()
+
+# If all courses had a submitted equivalency
+if len(data['student_transfer_courses']) == len(data['student_equivalent_courses']) : 
+    print(f'Send data straight to chair for approval')
+    # We should probably confirm the submitted equivalencies are valid before sending for approval
+
+# If some courses had a submitted equivalency
+elif len(data["student_equivalent_courses"]) != 0 : 
+    difference : int = len(data['student_equivalent_courses']) - len(data['student_transfer_courses'])
+    print(f'Search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
+
+# If no courses had a submitted equivalency
+else : 
+    print(f'Search for equivalencies for all transfer courses')
