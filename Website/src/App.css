@@ -8,6 +8,18 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body,
+#root,
+.app {
+  width: 100%;
+  max-width: none;
+}
+
+.app {
+  min-height: 100svh;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #111;
@@ -16,12 +28,34 @@ body {
 
 .navbar {
   height: 70px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 8%;
-  background: #181818;
-  border-bottom: 1px solid #333;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  background: rgba(12, 14, 18, 0.55);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-logo {
+  height: 48px;
+  width: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: white;
 }
 
 .navbar h2 {
@@ -43,31 +77,59 @@ body {
 }
 
 .hero {
-  min-height: 500px;
+  min-height: 100svh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 40px 20px;
-  background: linear-gradient(135deg, #111, #292929);
+  padding: 110px 24px 64px;
+  position: relative;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(8, 10, 14, 0.35) 0%,
+      rgba(8, 10, 14, 0.58) 55%,
+      rgba(8, 10, 14, 0.82) 100%
+    ),
+    url("./assets/plant-hall.jpeg");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
 }
 
-.hero > p:first-child {
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+}
+
+.hero > p:first-of-type,
+.hero-content > p:first-of-type {
   letter-spacing: 5px;
-  color: #aaa;
+  color: #e8e8e8;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
 .hero h1 {
-  font-size: 70px;
-  margin: 50px 0;
+  font-size: clamp(36px, 5.4vw, 64px);
+  line-height: 1.15;
+  margin: 18px 0 28px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  overflow: visible;
+}
+
+.hero-title-break {
+  display: block;
 }
 
 .description {
   max-width: 550px;
-  color: #aaa;
+  margin: 0 auto 30px;
+  color: #ddd;
   line-height: 1.6;
-  margin-bottom: 30px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
 }
 
 button {
@@ -79,15 +141,30 @@ button {
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 button:hover {
   background: #ddd;
 }
 
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: clamp(32px, 8vw, 44px);
+    line-height: 1.2;
+    margin: 14px 0 22px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding: 100px 20px 48px;
+  }
+}
+
 .about {
-  padding: 80px 8%;
+  padding: 110px 8% 80px;
   text-align: center;
+  scroll-margin-top: 70px;
 }
 
 .about h2 {
@@ -130,4 +207,17 @@ footer {
   text-align: center;
   background: #181818;
   color: #777;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  scroll-margin-top: 70px;
+}
+
+.footer-logo {
+  height: 56px;
+  width: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: white;
 }

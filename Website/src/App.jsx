@@ -1,11 +1,15 @@
 import "./App.css";
+import utSeal from "./assets/utampa-seal.jpeg";
 
 function App() {
   return (
       <div className="app">
 
         <nav className="navbar">
-          <h2>University of Tampa</h2>
+          <a href="#home" className="nav-brand">
+            <img src={utSeal} alt="University of Tampa Spartans logo" className="nav-logo" />
+            <h2>University of Tampa</h2>
+          </a>
 
           <div className="nav-links">
             <a href="#home">Home</a>
@@ -15,19 +19,24 @@ function App() {
         </nav>
 
         <section id="home" className="hero">
-          <p>WELCOME TO</p>
+          <div className="hero-content">
+            <p>WELCOME TO</p>
 
-          <h1>University of Tampa Credit Transfer</h1>
+            <h1>
+              University of Tampa
+              <span className="hero-title-break">Credit Transfer</span>
+            </h1>
 
-          <p className="description">
-            Welcome to the official UT Transfer Page.
-            
-            This is the official process for transferring credits into the University of Tampa.
-          </p>
+            <p className="description">
+              Welcome to the official UT Transfer Page.
 
-          <button onClick={() => alert("Steps: ")}>
-            Get Started
-          </button>
+              This is the official process for transferring credits into the University of Tampa.
+            </p>
+
+            <button onClick={() => alert("Steps: ")}>
+              Get Started
+            </button>
+          </div>
         </section>
 
         <section id="about" className="about">
@@ -64,6 +73,7 @@ function App() {
         </section>
 
         <footer id="contact">
+          <img src={utSeal} alt="University of Tampa Spartans logo" className="footer-logo" />
           <p>©The University of Tampa</p>
         </footer>
 
