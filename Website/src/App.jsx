@@ -1,5 +1,7 @@
 import "./App.css";
 import utSeal from "./assets/utampa-seal.jpeg";
+import formPage1 from "./assets/form-preview/page-1.png";
+import formPage2 from "./assets/form-preview/page-2.png";
 
 function App() {
   return (
@@ -14,6 +16,8 @@ function App() {
           <div className="nav-links">
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#instructions">Instructions</a>
+            <a href="#form">Form</a>
             <a href="#contact">Contact</a>
           </div>
         </nav>
@@ -33,7 +37,7 @@ function App() {
               This is the official process for transferring credits into the University of Tampa.
             </p>
 
-            <button onClick={() => alert("Steps: ")}>
+            <button onClick={() => (window.location.href = "#form")}>
               Get Started
             </button>
           </div>
@@ -69,6 +73,80 @@ function App() {
               </p>
             </div>
 
+          </div>
+        </section>
+
+        <section id="instructions" className="instructions">
+          <h2>How to Get Your Course Checked</h2>
+
+          <p>
+            Our review bot checks your transfer paperwork by email and replies
+            automatically. Send everything below in one email so it can review
+            your course.
+          </p>
+
+          <div className="cards">
+
+            <div className="card">
+              <h3>1. Transcript</h3>
+              <p>
+                A transcript from the school where you took the course.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3>2. Course Title</h3>
+              <p>
+                The exact course name and code, for example MATH 201 - Calculus II.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3>3. Syllabus</h3>
+              <p>
+                The syllabus from the semester you took the course. This is what
+                gets compared to the UT course.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3>4. Credit Hours</h3>
+              <p>
+                How many credit hours the course was worth at your school.
+              </p>
+            </div>
+
+          </div>
+
+          <p className="email-note">
+            Email all four items to <a href="mailto:Utampacourseapproval@gmail.com" className="email-link"><b>Utampacourseapproval@gmail.com</b></a> and the bot
+            will reply after checking your paperwork. If anything is missing it
+            will tell you what to add.
+          </p>
+        </section>
+
+        <section id="form" className="form-section">
+          <h2>Transient Credit Request</h2>
+          <p>
+            Download the Transient Credit Request form, fill it out, then email
+            it with your transcript and syllabus.
+          </p>
+
+          <div className="form-actions">
+            <a className="action-btn" href="/TransientForm.pdf" download="TransientForm.pdf">
+              Download form
+            </a>
+            <a
+              className="action-btn secondary-action"
+              href="mailto:Utampacourseapproval@gmail.com?subject=Transient%20Credit%20Request&body=Please%20find%20my%20completed%20Transient%20Credit%20Request%20form%20attached%2C%20along%20with%20my%20transcript%20and%20syllabus."
+            >
+              Email form
+            </a>
+          </div>
+
+          <div className="form-preview">
+            <img src={formPage1} alt="Transient Credit Request form page 1" />
+            <img src={formPage2} alt="Transient Credit Request form page 2" />
           </div>
         </section>
 
