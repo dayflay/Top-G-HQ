@@ -349,3 +349,30 @@ footer {
   border-radius: 50%;
   background: white;
 }
+
+.about p {
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1.8;
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+
+.map-section {
+  padding: 60px 5%;
+  text-align: center;
+}
+
+.map-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.map-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 400px;
+  margin: 0 auto;
+}
