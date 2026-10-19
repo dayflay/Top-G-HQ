@@ -1,7 +1,13 @@
 import csv, json, os, webbrowser #libraries for map
 from collections import defaultdict
 
-DIR = r"C:\Users\dobrz\ut-transfer-data"   #CHANGE THIS TO YOUR DIRECTORY WHERE YOU HAVE MAP DATA
+#Use 1st one if on windows, 2nd one if on mac. File directory always needs to be checked.
+
+#DIR = r"C:\Users\dobrz\ut-transfer-data"   #CHANGE THIS TO YOUR DIRECTORY WHERE YOU HAVE MAP DATA
+DIR = "/Users/dylan/Desktop/ut transfer data" 
+
+
+
 OUT = os.path.join(DIR, "ut_transfer_map.html")   #to run locally/to implement in website change this
 
 def read(name):
