@@ -7,6 +7,7 @@ class transfer_course(course.course) :
 
     def __str__(self) : 
          return f'{self.course_id} {self.course_title} {self.credit_hours} {self.approval_type}'
+    
     def set_approval_type(self, approval_type : str) -> None : 
         self.approval_type = approval_type
 

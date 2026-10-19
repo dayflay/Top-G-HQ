@@ -1,6 +1,7 @@
 import pypdf
 import course
 import transfer_course
+import evaluate
 
 def extrapolate_data (transfer_form : str) -> dict : 
     print("Grabbing student data")
@@ -42,6 +43,7 @@ def extrapolate_data (transfer_form : str) -> dict :
     student_info['student_id'] = page_text_fields["UTampa ID (University of Tampa Identification) Number"]["/V"]
 
     # Loop through class data
+    # Form holds between 0 and 6 classes at most
     for i in range(1,7) : 
         try : 
             # Grab transfer course info from attributes
@@ -104,10 +106,14 @@ if len(data['student_transfer_courses']) == len(data['student_equivalent_courses
     # We should probably confirm the submitted equivalencies are valid before sending for approval
 
 # If some courses had a submitted equivalency
+# We need to get syllabus from student for course equivalency search
 elif len(data["student_equivalent_courses"]) != 0 : 
     difference : int = len(data['student_equivalent_courses']) - len(data['student_transfer_courses'])
-    print(f'Search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
+    #print(f'Get syllabi and search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
+    for c in data["student_transfer_courses"][difference::] : 
+        evaluate.find_similar_UT_course(c)
+        print(type(c))
 
 # If no courses had a submitted equivalency
 else : 
-    print(f'Search for equivalencies for all transfer courses')
+    print(f'Get syllabi and search for equivalencies for all transfer courses')
