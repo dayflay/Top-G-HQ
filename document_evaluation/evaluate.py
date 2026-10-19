@@ -3,12 +3,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import time
 
-def find_similar_UT_course(new_course, candidates) -> None : 
+def find_similar_UT_course(new_course, candidates, display_stats = False) -> list[str, int] : 
     print("Start Final AI Evaluation")
     start_time : float = time.time()
     response = ollama.generate(
         model="gemma3n:latest",
-        prompt=f"Using the following course description {new_course}, return the most similar course from the following list {candidates}. As well, can you give me and estimated % Equivalency, I do not need to hear your reasoning.",
+        prompt=f"Using the following course description {new_course}, return the most similar course from the following list {candidates}. As well, can you give me and estimated % Equivalency, I do not need to hear your reasoning. Format as : Course Title : Equivalency %",
         options = {
             'num_ctx' : 32000
         }
@@ -16,24 +16,30 @@ def find_similar_UT_course(new_course, candidates) -> None :
 
     # Print data for trackig purposes
     final_time : float = time.time()
-    print(f"Final Answer : {response['response']}")
-    print(f"Characters in new course syllabus : {len(new_course[0])}")
-    print(f"Words in syllabus : {new_course[0].count(" ")}")
-    print(f"Num candidates : {len(candidates)}")
-    print(f"Time to generate response : {final_time - start_time}")
+    print(f"Final Answer : {response['response'].strip()}")
 
-def candidacy_test(corpus_path, new_doc_path) -> list[str, list] :     
-    print("Start Candidacy Test\n")
-    # This function uses tf-idf to analyze each course in the course descriptions file
+    if display_stats : 
+        print(f"Characters in new course syllabus : {len(new_course[0])}")
+        print(f"Words in syllabus : {new_course[0].count(" ")}")
+        print(f"Num candidates : {len(candidates)}")
+        print(f"Time to generate response : {final_time - start_time}")
+
+    vals : list = response['response'].split(':')
+    return [vals[0].strip(), int(vals[1].strip()[0:-1])]
+
+def candidacy_test(corpus_path, new_doc_path, display_candidates = False) -> list[str, list] :     
+    print("Start Candidacy Test")
+    # This function uses tf-idf 
     # This gives us a vocab list of the words most important to each course
     # Using this, and evaluating the new syllabus against the same vocab list 
     # We can come up with the most likely candidates for transferring at a 
-    # Considerably lower time cost than using the ai straight away
+    # Considerably lower time cost and space cost than using the ai straight away
 
     # This will hold each 'document' (class) represented as a string
-    # This first for loop just reads in the pre processed data from the text file and separates into each class
-    docs = []
-    i = 0
+    docs : list[str] = []
+    i : int = 0
+
+    # Read in data
     with open(corpus_path) as f : 
         lines = f.readlines()
         for line in lines :
@@ -44,31 +50,26 @@ def candidacy_test(corpus_path, new_doc_path) -> list[str, list] :
 
     # To do the evaluation, every class is converted into a vector by 
     # giving each vocab term a unique point in multi-dimensional space
-    # We create a "vectorizer" that does this evaluation and call fit_transform 
-    # to convert the orignal classes to the desired vector format
     vectorizer = TfidfVectorizer()
     corpuse_tfidf = vectorizer.fit_transform(docs)
 
-    # Now we read in the new course syllabus
+    # Read in new course syllabus
     with open(new_doc_path) as f : 
-        new_doc = f.readlines()
-        raw_text = new_doc.copy()
+        new_doc : list[str] = f.readlines()
+        raw_text : list[str] = new_doc.copy()
 
-    # And convert it to a vector using the same vectorizer (Same vocabulary coordinates)
+    # Vectorize using the same vectorizer (Same vocabulary coordinates)
     new_doc_tfidf = vectorizer.transform(new_doc)
+
+    # Calculate similarity scores
     scores = cosine_similarity(new_doc_tfidf, corpuse_tfidf).flatten()
 
-    # Now we set a minimum threshold for similarity
-    # This threshold is purposefully very low, as even very similar courses will
-    # Have a low score due to noise from stop words
-    threshold = max(scores) * .75
-    candidates = []
+    # Now we set a minimum threshold for similarity This threshold is purposefully very low, as even very similar courses will Have a low score due to noise from stop words
+    threshold : float = max(scores) * .75
+    candidates : list[str] = []
 
-    # Here we loop through the similarity score we calculated 
-    # for each class compared to the new class.
-    # If it reaches the threshold, we add it to the candidates
-    # List to be evaluated by the AI for final equivalency
-    i = 0
+    # Get most likely candidates
+    i : int = 0
     for score in scores : 
         if score > threshold : 
             candidates.append(docs[i])
@@ -76,47 +77,43 @@ def candidacy_test(corpus_path, new_doc_path) -> list[str, list] :
         i += 1
 
     # Print out each of our candidates for readability sake
-    print("Candidates : ")
-    for c in candidates : print(c)
+    if display_candidates : 
+        print("Candidates : ")
+        for c in candidates : print(c)
 
     print("Finish Candidacy Test")
 
     return [raw_text, candidates]
 
 
-def __main__() -> None : 
+def __main__(new_syllabus_path : str, max_attempts : int = 3) -> list[str, int] : 
     
-    directory_path = "document_evaluation/files/courses.txt"
-    new_doc_path = "document_evaluation/files/test_syllabi/env_science.txt"
+    UT_courses_path : str = "document_evaluation/files/courses.txt"
+    new_doc_path : str = new_syllabus_path
 
-    data : list = candidacy_test(directory_path, new_doc_path)
+    data : list = candidacy_test(UT_courses_path, new_doc_path)
     raw_text, candidates = data[0], data[1]
-    
-    find_similar_UT_course(raw_text,candidates)
 
-# Preliminary Testing
-# 16 seconds to do initial candidacy test
-# 60 additional seconds for ai to come up with final answer
-#-----------------------
-# REAL WORLD TEST DATA 
-# The amount of time needed for the AI evaluation is heavily dependent on the number of candidates and length of the new syllabus
-# Ollama retains info from prior queries until it is restarted, and thus gets slightly faster every time an evaluation is called (As long as the new class query is similar to prior classes evaluated)
+    attempts = 0
+    success : bool = False
 
-# Gemma 4 Test Data 
-# Psychology test syllabus : 784 characters, 118 words, 7 candidates approx 7 minutes to evaluate
-# Calculus test syllabus : 457 characters, 55 words, 1 candidates, 233 Seconds
-# AI test syllabus : 503 characters, 52 words, 2 candidates, 154 seconds
-# Linear Algebra test syllabus : 1272 characters, 184 words, 2 candidates, 133 seconds
-# Environmental Science : 1096 characters, 170 words, 5 candidates, 125 seconds
+    # Retry several times in case of random connection errors in ollama
+    while attempts < max_attempts : 
+        try : 
+            equiv_course, equiv_percent = find_similar_UT_course(raw_text,candidates)
+            success = True 
 
-# Gemma 3n Test Data 
-# Psychology : 0.81 Seconds 85%
-# Calculus : 0.69 Seconds 85%
-# Ai : .81 Seconds 75% Equiv
-# Linear Algebra : 0.92 Seconds 85% Equiv
-# Environmental Science : 9.4 Seconds 85% equiv
-#-----------------------
-# By skipping the initial candidacy test and going straight to ai comparison,
-# The process instead was terminated after an hour with no final answer
+        except Exception as e : 
+            print(f'Error : {e}')
 
-__main__()
+            if attempts < max_attempts - 1 : 
+                print(f'Attempting request again...')
+            else : 
+                print(f'Reached max attempts, try again later')
+                
+            attempts += 1
+        
+        if success : 
+            return [equiv_course, equiv_percent]
+
+__main__("document_evaluation/files/test_syllabi/env_science.txt")
