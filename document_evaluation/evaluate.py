@@ -8,7 +8,7 @@ def find_similar_UT_course(new_course, candidates, display_stats = False) -> lis
     start_time : float = time.time()
     response = ollama.generate(
         model="gemma3n:latest",
-        prompt=f"Using the following course description {new_course}, return the most similar course from the following list {candidates}. As well, can you give me and estimated % Equivalency, I do not need to hear your reasoning. Format as : Course Title : Equivalency %",
+        prompt=f"Using the following course description {new_course}, return the most similar course from the following list {candidates}. As well, can you give me and estimated % Equivalency down to the tenth of a percent, I do not need to hear your reasoning. Format as : Course Title : Equivalency %",
         options = {
             'num_ctx' : 32000
         }
@@ -16,7 +16,6 @@ def find_similar_UT_course(new_course, candidates, display_stats = False) -> lis
 
     # Print data for trackig purposes
     final_time : float = time.time()
-    print(f"Final Answer : {response['response'].strip()}")
 
     if display_stats : 
         print(f"Characters in new course syllabus : {len(new_course[0])}")
@@ -25,7 +24,7 @@ def find_similar_UT_course(new_course, candidates, display_stats = False) -> lis
         print(f"Time to generate response : {final_time - start_time}")
 
     vals : list = response['response'].split(':')
-    return [vals[0].strip(), int(vals[1].strip()[0:-1])]
+    return [vals[0].strip(), float(vals[1].strip()[0:-1])]
 
 def candidacy_test(corpus_path, new_doc_path, display_candidates = False) -> list[str, list] :     
     print("Start Candidacy Test")
@@ -86,7 +85,7 @@ def candidacy_test(corpus_path, new_doc_path, display_candidates = False) -> lis
     return [raw_text, candidates]
 
 
-def __main__(new_syllabus_path : str, max_attempts : int = 3) -> list[str, int] : 
+def evaluate(new_syllabus_path : str, max_attempts : int = 3) -> list[str, int] : 
     
     UT_courses_path : str = "document_evaluation/files/courses.txt"
     new_doc_path : str = new_syllabus_path
@@ -110,10 +109,13 @@ def __main__(new_syllabus_path : str, max_attempts : int = 3) -> list[str, int] 
                 print(f'Attempting request again...')
             else : 
                 print(f'Reached max attempts, try again later')
-                
+
             attempts += 1
         
         if success : 
+            print(f'{equiv_course}, {equiv_percent}%')
             return [equiv_course, equiv_percent]
 
-__main__("document_evaluation/files/test_syllabi/env_science.txt")
+    return -1
+
+evaluate("document_evaluation/files/test_syllabi/env_science.txt")
