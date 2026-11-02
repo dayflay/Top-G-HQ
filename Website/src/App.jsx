@@ -123,7 +123,12 @@ function App() {
           <h2>Course Transfer Map</h2>
 
           <div className="map-container">
-            {/*Add the map HTML or React here!! */}
+            {<iframe
+              src="/ut_transfer_map.html"
+              title="UTampa Transfer Map"
+              style={{ width: "100%", aspectRatio: "16 / 9", maxWidth: "900px", display: "block", margin: "0 auto", border: 0, borderRadius: "12px" }}
+              loading="lazy"
+            />}
           </div>
         </section>
 
