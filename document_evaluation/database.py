@@ -4,7 +4,7 @@ import evaluate
 path : str = "document_evaluation/files/course_description_database/course_descriptions.db"
 
 
-def print_raw() : 
+def print_raw() -> None : 
     conn = sqlite3.connect(path) 
     cursor = conn.cursor()
 
