@@ -1,10 +1,13 @@
 import pypdf
 import course
 import transfer_course
+import sys 
+sys.path.insert(0, "./document_evaluation")
 import evaluate
 
-def extrapolate_data (transfer_form : str) -> dict : 
-    print("Grabbing student data")
+def extrapolate_data (transfer_form : str, show_details : bool) -> dict : 
+    if show_details :
+        print("Grabbing student data")
 
     student_info : dict = {
         "student_name" : "",
@@ -55,12 +58,14 @@ def extrapolate_data (transfer_form : str) -> dict :
             new_transfer_course : transfer_course.transfer_course = transfer_course.transfer_course(transfer_course_name, transfer_course_id, int(transfer_course_credit_hours), "None")
             student_info["student_transfer_courses"].append(new_transfer_course)
 
-            print(f'Added Transfer Course {i}')
+            if show_details : 
+                print(f'Added Transfer Course {i}')
 
         except Exception as e : 
             # If we couldn't find the class
             # Typically because a line is blank
-            print(f'No Transfer Course Attribute {e}')
+            if show_details : 
+                print(f'No Transfer Course Attribute {e}')
 
             # If there is no transfer course we can guarantee there is no Equivalent course either, so skip to next transfer course
             continue 
@@ -78,42 +83,54 @@ def extrapolate_data (transfer_form : str) -> dict :
             new_ut_course : course.course = course.course(UT_course_name, UT_course_id, 4)
             student_info["student_equivalent_courses"].append(new_ut_course)
 
-            print(f"Added UT course {i}")
+            if show_details : 
+                print(f"Added UT course {i}")
 
         except Exception as e : 
             # If we can't find it 
             # Typically because a line is blank
-            print(f'No UT course attribute {e}')
+            if show_details : 
+                print(f'No UT course attribute {e}')
             continue
 
-    print("Complete")
+    if show_details :
+        print("Complete")
+        
     return student_info
 
+def extrapolate(transient_form_path = 'Data Extrapolation/files/other/test_transient_form.pdf', show_details = False) : 
+    """Takes in transient pdf form and extracts student and class data"""
+    # Test form that is partially filled out to test extrapolator
+    data = extrapolate_data(transient_form_path, show_details)
 
-# Test form that is partially filled out to test extrapolator
-data = extrapolate_data('Data Extrapolation/test_transient_form.pdf')
+    # Printing extrapolated data
+    if show_details : 
+        print()
+        for key in data.keys() : 
+            print(f'{key} : {data[key]}')
 
-# Printing extrapolated data
-print()
-for key in data.keys() : 
-    print(f'{key} : {data[key]}')
+        print()
 
-print()
+    # If all courses had a submitted equivalency
+    if len(data['student_transfer_courses']) == len(data['student_equivalent_courses']) : 
+        print(f'Send data straight to chair for approval')
+        return None
+        # We should probably confirm the submitted equivalencies are valid before sending for approval
 
-# If all courses had a submitted equivalency
-if len(data['student_transfer_courses']) == len(data['student_equivalent_courses']) : 
-    print(f'Send data straight to chair for approval')
-    # We should probably confirm the submitted equivalencies are valid before sending for approval
+    # If some courses had a submitted equivalency
+    elif len(data["student_equivalent_courses"]) != 0 : 
+        difference : int = len(data['student_equivalent_courses']) - len(data['student_transfer_courses'])
+        print(f'Get syllabi and search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
 
-# If some courses had a submitted equivalency
-# We need to get syllabus from student for course equivalency search
-elif len(data["student_equivalent_courses"]) != 0 : 
-    difference : int = len(data['student_equivalent_courses']) - len(data['student_transfer_courses'])
-    #print(f'Get syllabi and search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
-    for c in data["student_transfer_courses"][difference::] : 
-        evaluate.find_similar_UT_course(c)
-        print(type(c))
+        # Return courses that need syllabi
+        return data["student_transfer_courses"][difference::]
 
-# If no courses had a submitted equivalency
-else : 
-    print(f'Get syllabi and search for equivalencies for all transfer courses')
+    # If no courses had a submitted equivalency
+    else : 
+        # Return all courses to get syllabi
+        print(f'Get syllabi and search for equivalencies for all transfer courses')
+        return data["student_transfer_courses"]
+
+
+if __name__ == "__main__" : 
+    extrapolate()

@@ -8,11 +8,11 @@ import logging
 import threading
 import contextlib
 
-from dotenv import load_dotenv
+#from dotenv import load_dotenv
 from email.message import EmailMessage
 from email.utils import parseaddr
 
-load_dotenv()
+#load_dotenv()
 
 USERNAME = os.getenv("BOT_USERNAME")
 PASSWORD = os.getenv("BOT_PASSWORD")
