@@ -25,6 +25,7 @@ function App() {
             <a href="#map">Map</a>
             <a href="#form">Form</a>
             <a href="#contact">Contact</a>
+            <a href="#help">Help</a>
           </div>
         </nav>
 
@@ -39,7 +40,6 @@ function App() {
 
             <p className="description">
               Welcome to the official UT Transfer Page.
-
               This is the official process for transferring credits into the
               University of Tampa.
             </p>
@@ -55,11 +55,12 @@ function App() {
 
           <p>
             When transferring into The University of Tampa, you will need your
-            transcripts, syllabi, course title, and finally the credit hours for each course.
-            Typically just providing the syllabi will have most of this information you need.
-            This is so you can receive credit for classes you've already taken in the past and be exempt
-            from taking a class you've already completed. Below is our guide on
-            how to get started with the process and make transferring into UT easier
+            transcripts, syllabi, course title, and finally the credit hours for
+            each course. Typically just providing the syllabi will have most of
+            this information you need. This is so you can receive credit for
+            classes you've already taken in the past and be exempt from taking
+            a class you've already completed. Below is our guide on how to get
+            started with the process and make transferring into UT easier
             for you.
           </p>
         </section>
@@ -123,12 +124,20 @@ function App() {
           <h2>Course Transfer Map</h2>
 
           <div className="map-container">
-            {<iframe
-              src="/ut_transfer_map.html"
-              title="UTampa Transfer Map"
-              style={{ width: "100%", aspectRatio: "16 / 9", maxWidth: "900px", display: "block", margin: "0 auto", border: 0, borderRadius: "12px" }}
-              loading="lazy"
-            />}
+            <iframe
+                src="/ut_transfer_map.html"
+                title="UTampa Transfer Map"
+                style={{
+                  width: "100%",
+                  aspectRatio: "16 / 9",
+                  maxWidth: "900px",
+                  display: "block",
+                  margin: "0 auto",
+                  border: 0,
+                  borderRadius: "12px"
+                }}
+                loading="lazy"
+            />
           </div>
         </section>
 
@@ -169,13 +178,76 @@ function App() {
           </div>
         </section>
 
-        <footer id="contact">
+        <section id="contact" className="contact-section">
+          <h2>Contact Information</h2>
+
+          <p>
+            If you have any questions about the credit transfer process,
+            please contact the Chair of Mathematics at the University of Tampa.
+          </p>
+
+          <div className="contact-card">
+            <h3>Leslie Jones</h3>
+
+            <p>Chair, Mathematics; Professor, Mathematics</p>
+
+            <p>
+              <strong>Phone:</strong>{" "}
+              <a href="tel:8132573578">(813) 257-3578</a>
+            </p>
+
+            <p>
+              <strong>Email:</strong>{" "}
+              <a href="mailto:lbjones@ut.edu">lbjones@ut.edu</a>
+            </p>
+
+            <p>
+              <strong>Address:</strong> 401 W Kennedy Blvd, Tampa, FL 33606
+            </p>
+
+            <p>
+              <strong>Mailbox:</strong> Box 140F
+            </p>
+
+            <p>
+              <strong>Building:</strong>{" "}
+              <a
+                  href="https://www.ut.edu/campus-buildings"
+                  target="_blank"
+                  rel="noreferrer"
+              >
+                Jenkins Technology Building
+              </a>
+            </p>
+
+            <p>
+              <strong>Room:</strong> TECH 673D
+            </p>
+
+            <a
+                href="https://www.ut.edu/directory/jones-leslie-b"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-button"
+            >
+              View Faculty Directory
+            </a>
+          </div>
+        </section>
+        <section id="help" className="help-section">
+          <h2>Helpful Resources</h2>
+
+          <div className="help-container">
+            {/* Help content will be added here later */}
+          </div>
+        </section>
+        <footer>
           <img
               src={utSeal}
               alt="University of Tampa Spartans logo"
               className="footer-logo"
           />
-          <p>©The University of Tampa</p>
+          <p>© The University of Tampa</p>
         </footer>
 
       </div>
