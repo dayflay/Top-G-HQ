@@ -234,13 +234,86 @@ function App() {
             </a>
           </div>
         </section>
+
+
         <section id="help" className="help-section">
           <h2>Helpful Resources</h2>
 
+          <p>
+            Need additional information? Use the resources below to learn more
+            about the University of Tampa and its campus.
+          </p>
+
           <div className="help-container">
-            {/* Help content will be added here later */}
+
+            <div className="help-card">
+              <h3>UT Official Admissions Page</h3>
+              <p>
+                Visit the official University of Tampa admissions website
+                for information about admissions and enrollment.
+              </p>
+              <a
+                  href="https://www.ut.edu/admissions/first-year-admissions"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="help-button"
+              >
+                Visit Admissions Page
+              </a>
+            </div>
+
+            <div className="help-card">
+              <h3>Campus Map</h3>
+              <p>
+                View the University of Tampa campus map to find buildings
+                and locations around campus.
+              </p>
+              <a
+                  href="https://www.ut.edu/about-utampa/campus-map"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="help-button"
+              >
+                View Campus Map
+              </a>
+            </div>
+
+            <div className="help-card">
+              <h3>Academic Calendar</h3>
+              <p>
+                View important academic dates, semester schedules,
+                registration deadlines, and university holidays.
+              </p>
+              <a
+                  href="https://www.ut.edu/about-utampa/university-services/office-of-the-registrar/academic-calendar"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="help-button"
+              >
+                View Academic Calendar
+              </a>
+            </div>
+
+            <div className="help-card">
+              <h3>Program Finder</h3>
+              <p>
+                Explore the different degree programs and academic
+                opportunities offered at the University of Tampa.
+              </p>
+              <a
+                  href="https://www.ut.edu/academics/degree-programs"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="help-button"
+              >
+                Explore Programs
+              </a>
+            </div>
+
           </div>
         </section>
+
+
         <footer>
           <img
               src={utSeal}

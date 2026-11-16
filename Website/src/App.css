@@ -224,7 +224,8 @@ button:hover {
 
 .instructions .email-note {
   margin-top: 50px;
-  margin-bottom: 0;
+  margin-bottom: 10px;
+  font-size: 22px
 }
 
 .email-note b {
@@ -432,21 +433,78 @@ footer {
   font-weight: bold;
 }
 
+/* HELP SECTION */
 .help-section {
-  padding: 50px 5%;
+  padding: 60px 5%;
   text-align: center;
-  background-color: #000;
+  background-color: #000000;
   color: #ffffff;
 }
 
 .help-section h2 {
   color: #ffffff;
-  font-size: 32px;
-  margin-bottom: 25px;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.help-section > p {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0 auto 30px;
+  line-height: 1.6;
 }
 
 .help-container {
-  max-width: 900px;
-  min-height: 100px;
+  max-width: 1000px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.help-card {
+  background-color: black;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.help-card h3 {
+  color: #00529b;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.help-card p {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.help-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #00529b;
+  color: black;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.help-button:hover {
+  background-color: #003b70;
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 650px) {
+  .help-container {
+    grid-template-columns: 1fr;
+  }
+
+  .help-section {
+    padding: 45px 20px;
+  }
 }
