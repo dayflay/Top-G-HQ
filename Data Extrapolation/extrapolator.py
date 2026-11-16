@@ -1,7 +1,6 @@
 import pypdf
 import course
 import transfer_course
-import evaluate
 
 def extrapolate_data (transfer_form : str) -> dict : 
     print("Grabbing student data")
@@ -90,30 +89,33 @@ def extrapolate_data (transfer_form : str) -> dict :
     return student_info
 
 
-# Test form that is partially filled out to test extrapolator
-data = extrapolate_data('Data Extrapolation/test_transient_form.pdf')
+if __name__ == "__main__" :
+    import evaluate
 
-# Printing extrapolated data
-print()
-for key in data.keys() : 
-    print(f'{key} : {data[key]}')
+    # Test form that is partially filled out to test extrapolator
+    data = extrapolate_data('Data Extrapolation/test_transient_form.pdf')
 
-print()
+    # Printing extrapolated data
+    print()
+    for key in data.keys() : 
+        print(f'{key} : {data[key]}')
 
-# If all courses had a submitted equivalency
-if len(data['student_transfer_courses']) == len(data['student_equivalent_courses']) : 
-    print(f'Send data straight to chair for approval')
-    # We should probably confirm the submitted equivalencies are valid before sending for approval
+    print()
 
-# If some courses had a submitted equivalency
-# We need to get syllabus from student for course equivalency search
-elif len(data["student_equivalent_courses"]) != 0 : 
-    difference : int = len(data['student_equivalent_courses']) - len(data['student_transfer_courses'])
-    #print(f'Get syllabi and search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
-    for c in data["student_transfer_courses"][difference::] : 
-        evaluate.find_similar_UT_course(c)
-        print(type(c))
+    # If all courses had a submitted equivalency
+    if len(data['student_transfer_courses']) == len(data['student_equivalent_courses']) : 
+        print(f'Send data straight to chair for approval')
+        # We should probably confirm the submitted equivalencies are valid before sending for approval
 
-# If no courses had a submitted equivalency
-else : 
-    print(f'Get syllabi and search for equivalencies for all transfer courses')
+    # If some courses had a submitted equivalency
+    # We need to get syllabus from student for course equivalency search
+    elif len(data["student_equivalent_courses"]) != 0 : 
+        difference : int = len(data['student_equivalent_courses']) - len(data['student_transfer_courses'])
+        #print(f'Get syllabi and search for equivalencies for course(s) {data['student_transfer_courses'][difference::]}')
+        for c in data["student_transfer_courses"][difference::] : 
+            evaluate.find_similar_UT_course(c)
+            print(type(c))
+
+    # If no courses had a submitted equivalency
+    else : 
+        print(f'Get syllabi and search for equivalencies for all transfer courses')
