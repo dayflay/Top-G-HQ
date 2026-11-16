@@ -1,0 +1,84 @@
+ACC - Accounting
+AFR - Air Force ROTC
+ARA - Arabic
+ART - Art
+ASK - Academic Skills
+ASL - American Sign Language
+AST - Astronomy
+ATT - Athletic Training
+AWR - Academic Writing
+BIO - Biology
+BIT - Business Information Technology
+BUS - Business
+CAR - Career Services
+CHE - Chemistry
+CHI - Chinese
+COM - Communication
+CRM - Criminology and Criminal Justice
+CSC - Computer Science
+CYB - Cybersecurity
+DAN - Dance
+DMS - Doctor of Medical Science
+DSC - Data Science
+ECO - Economics
+EDBA - Executive Doctor of Business Administration
+EDL - Educational Leadership
+EDU - Education
+EMBA - Executive Master of Business Administration
+EME - Instructional Design
+ENG - English
+ENS - Environmental Studies
+ENT - Entrepreneurship
+ESC - Exercise Science
+FIN - Finance
+FMX - Film, Animation, and New Media
+FRE - French
+FRT - French Literature in English Translation
+FSC - Forensic Science
+GEO - Geography
+GER - German
+GIS - Global Issues
+HIS - History
+HON - Honors
+HSC - Health Science
+IBS - International Business
+IST - International Studies
+ITA - Italian
+ITM - Information and Technology Management
+JOU - Journalism
+JPN - Japanese
+LAN - Language
+LAT - Latin
+LED - Leadership
+LIN - Linguistics
+LIT - Literature
+LJA - Law, Justice and Advocacy
+MAPC - Master of Arts in Professional Communication
+MAR - Marine Science
+MAT - Mathematics
+MGT - Management
+MKT - Marketing
+MSL - Military Science and Leadership
+MUS - Music
+NAV - Naval Science
+NUR - Nursing
+PAM - Physician Assistant Medicine
+PHL - Philosophy
+PHY - Physics
+POR - Portuguese
+PSC - Political Science
+PSY - Psychology
+PUP - Public Policy
+QMB - Quantitative Methods in Business
+REL - Religion
+SEM - Social Emerging Media
+SOC - Sociology
+SPA - Spanish
+SPE - Speech
+SPM - Sport Management
+SPT - Spanish Literature in English Translation
+SURE - Spartan Undergraduate Research Experience
+THR - Theatre
+UT - Spartan Studies
+WRI - Writing
+WGS - Women, Gender, and Sexuality Studies
