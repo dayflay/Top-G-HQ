@@ -54,14 +54,12 @@ function App() {
           <h2>Information</h2>
 
           <p>
-            When transferring into The University of Tampa, you will need your
-            transcripts, syllabi, course title, and finally the credit hours for
-            each course. Typically just providing the syllabi will have most of
-            this information you need. This is so you can receive credit for
-            classes you've already taken in the past and be exempt from taking
-            a class you've already completed. Below is our guide on how to get
-            started with the process and make transferring into UT easier
-            for you.
+            When transferring to The University of Tampa, you will need to provide your transcripts, course syllabi, course titles, and credit hours for each class.
+            Most of this information can typically be found within your course syllabi.
+          </p>
+          <p>
+            Providing these materials allows the university to evaluate your previously completed coursework and determine whether you can receive transfer credit and avoid repeating courses you have already taken.
+            Below is a step-by-step guide to help you navigate the process and make transferring credits to UT easier.
           </p>
         </section>
 
