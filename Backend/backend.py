@@ -30,7 +30,8 @@ class work_thread (threading.Thread) :
             "original_msg": self._message,
             "sender" : content["sender"],
             "subject": "Course Equivalency Results",
-            "content": None # Message body text goes here 
+            "content": None, # Message body text goes here 
+            "attachments" : self._attachments
         }
 
         self._evaluated_courses = []
@@ -39,6 +40,7 @@ class work_thread (threading.Thread) :
         super().__init__(name=name)
 
     def do_work(self) : 
+        """Work function that takes email as input and ultimately sends response email to sender"""
         # Extrapolate pdf
         # Evaluate 
 
@@ -46,15 +48,17 @@ class work_thread (threading.Thread) :
         transient_form_filepath = self._attachments[0] #TODO  get from email bot
 
         try : 
-            courses_to_evaluate = extrapolator.extrapolate(transient_form_filepath)
+            courses_to_evaluate = extrapolator.extrapolate(transient_form_filepath) # Returns only the courses that did not have a listed equivalency on the form
 
         except Exception : 
             print(f"Failed to process email from {self._outbound_item['sender']}")
             self._outbound_item["content"] = "Unfortunately, we encountered an error processing your course evaluation request."
             return 
 
-        for course in courses_to_evaluate : 
-            syllabus_file_path = self._attachments[1] # TODO get file from email bot
+        for i, course in enumerate(courses_to_evaluate) : 
+            syllabus_file_path = self._attachments[i + 1] # TODO get file from email bot, currently assumes first attachment is transient form and second is the syllabus. 
+                                                      #Currently only supports one missing class, but can be extended by assuming any more files are the subsequent syllabi
+
  
             try : 
                 equiv_course, equiv_percent = evaluate.evaluate(syllabus_file_path)
@@ -67,16 +71,16 @@ class work_thread (threading.Thread) :
                 self._evaluated_courses.append(f"Unfortunately, we failed to evaluate course {course}.")
 
         self._outbound_item["content"] = "\n\n".join(self._evaluated_courses)
-
-        print(self._outbound_item)
         
     def run(self) : 
         try : 
             self.do_work()
         except Exception : 
             self._outbound_item["content"] = "Unfortunately we were unable to provess your request at this time"
-            
+
+        print("put outbound item")
         bot.outbound_queue.put(self._outbound_item)
+        print(bot.outbound_queue.qsize())
 
 def check_threads_finished():
     for thread in active_threads[:]:
@@ -146,8 +150,8 @@ def main():
 
 
 if __name__ == "__main__":
-   # main()
-
+    main()
+    """
     mock_msg = email.message.EmailMessage()
     mock_msg["From"] = "student@example.com"
     mock_msg["Subject"] = "Course Evaluation Request"
@@ -163,7 +167,7 @@ if __name__ == "__main__":
     }
 
     bot.inbound_queue.put(mock_work_item)
-
+    
     while True:
         check_threads_finished()
 
@@ -183,3 +187,4 @@ if __name__ == "__main__":
             except queue.Empty:
                 pass
         time.sleep(CHECK_WORK_FREQUENCY)
+    """

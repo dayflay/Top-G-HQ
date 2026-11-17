@@ -9,13 +9,13 @@ import threading
 import contextlib
 import uuid
 
-#from dotenv import load_dotenv
+from dotenv import load_dotenv
 from email.message import EmailMessage
 from email.utils import parseaddr
 from email.parser import BytesParser
 from email import policy
 
-#load_dotenv()
+load_dotenv("mailbot/dotenv.env")
 
 USERNAME = os.getenv("BOT_USERNAME")
 PASSWORD = os.getenv("BOT_PASSWORD")
@@ -94,9 +94,17 @@ def construct_message(recipient, subject, content, attachments=None):
 	msg["To"] = recipient
 	msg.set_content(content)
 
-	if attachments is not None:
-		for file in attachments:
-			msg.add_attachment(file)
+	# Open files and read their bytes as add_attachment does not accept filepaths
+	for file_path in attachments or [] :
+		with open(file_path, "rb") as f :
+			file_data = f.read()
+
+		msg.add_attachment(
+			file_data,
+			maintype="application",
+			subtype="pdf",
+			filename=os.path.basename(file_path)
+		)
 
 	return msg
 
@@ -171,20 +179,21 @@ def send_replies():
 
 	while not (stop_event.is_set() and outbound_queue.empty()):
 		try:
-			incoming = outbound_queue.get(timeout=1)
+			work_item = outbound_queue.get(timeout=1)
 		except queue.Empty:
 			continue
 
-		sender = incoming["sender"]
+		sender = work_item["sender"]
 		try:
-			if not incoming or sender.lower() == (USERNAME or "").lower():
+			if not work_item or sender.lower() == (USERNAME or "").lower():
 				continue
 
-			reply = construct_message(sender, "Re: " + (incoming["Subject"] or ""), FILLER_TEXT)
+			reply = construct_message(sender, "Re: " + (work_item["subject"] or ""), work_item["content"], work_item["attachments"])
 
 			if DRY_RUN:
 				log.info(f"dry run: would reply to {sender}")
 				continue
+
 
 			# only retry once (gmail sucks)
 			for attempt in range(2):
@@ -199,8 +208,16 @@ def send_replies():
 					log.warning(f"send to {sender} failed (attempt {attempt + 1}): {e}")
 					smtp = None
 
+		except queue.Empty : 
+			print("Outbound queue empty")
+
 		finally:
 			outbound_queue.task_done()
+			for attachment in work_item["attachments"] : 
+				try : 
+					os.remove(attachment)
+				except :
+					print(f"Warning, could not delete temporary file : {attachment}")
 
 	if smtp is not None:
 		with contextlib.suppress(smtplib.SMTPException, OSError):
