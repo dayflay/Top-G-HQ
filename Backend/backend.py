@@ -44,7 +44,6 @@ class work_thread (threading.Thread) :
         # Extrapolate pdf
         # Evaluate 
 
-        print(self._attachments)
         transient_form_filepath = self._attachments[0] #TODO  get from email bot
 
         try : 
@@ -78,9 +77,7 @@ class work_thread (threading.Thread) :
         except Exception : 
             self._outbound_item["content"] = "Unfortunately we were unable to provess your request at this time"
 
-        print("put outbound item")
         bot.outbound_queue.put(self._outbound_item)
-        print(bot.outbound_queue.qsize())
 
 def check_threads_finished():
     for thread in active_threads[:]:
