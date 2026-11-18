@@ -18,7 +18,6 @@ def extrapolate_data (transfer_form : str, show_details : bool) -> dict :
 
     # Open pdf file
     reader : pypdf.PdfReader = pypdf.PdfReader(transfer_form)
-
     # Ensure correct pdf was uploaded by checking number of pages
     # Crude but works for now
     if len(reader.pages) != 2 : 
@@ -98,11 +97,11 @@ def extrapolate_data (transfer_form : str, show_details : bool) -> dict :
         
     return student_info
 
-def extrapolate(transient_form_path = 'Data Extrapolation/files/other/test_transient_form.pdf', show_details = False) : 
+def extrapolate(transient_form_path, show_details = False) : 
     """Takes in transient pdf form and extracts student and class data"""
     # Test form that is partially filled out to test extrapolator
     data = extrapolate_data(transient_form_path, show_details)
-
+    print("Start")
     # Printing extrapolated data
     if show_details : 
         print()
