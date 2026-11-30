@@ -1,0 +1,11 @@
+What I want to focus on
+    The things we did well
+        The interactive map - we make finding classes at different schools much much easier than it is currently
+            - Script a demo that shows how easy our map is compared to the original system
+
+        Workload reduction - we automated most of the process while still leaving the final decision to the chair, as well as providing all necessary documentation for the final decision.
+            - Compare the original email chain size to the amount of emails they will be recieving now
+
+    Not so good things
+        Customer wanted to reduce the email chain length needed for transfer students, and making it easier to track progress in the process
+            + We still use an email chain, but the customer does not see until the final approval email is sent to them

@@ -75,7 +75,7 @@ class work_thread (threading.Thread) :
         try : 
             self.do_work()
         except Exception : 
-            self._outbound_item["content"] = "Unfortunately we were unable to provess your request at this time"
+            self._outbound_item["content"] = "Unfortunately we were unable to process your request at this time"
 
         bot.outbound_queue.put(self._outbound_item)
 
@@ -148,40 +148,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    """
-    mock_msg = email.message.EmailMessage()
-    mock_msg["From"] = "student@example.com"
-    mock_msg["Subject"] = "Course Evaluation Request"
-
-    mock_work_item = {
-    "msg": mock_msg,
-    "sender": "student@example.com",
-    "subject": "Course Evaluation Request",
-    "attachments": [
-        "Data Extrapolation/files/other/test_transient_form.pdf",
-        "Data Extrapolation/files/test_syllabi/Math 220 Pezzimenti SP2025.pdf"
-    ]
-    }
-
-    bot.inbound_queue.put(mock_work_item)
-    
-    while True:
-        check_threads_finished()
-
-        if len(active_threads) < MAX_THREADS:
-            try:
-                # Get work and dispatch new thread to handle it
-                work_item = bot.inbound_queue.get_nowait()
-
-                thread = work_thread(
-                    "CourseEvaluation",
-                    work_item
-                )
-
-                active_threads.append(thread)
-                thread.start()
-
-            except queue.Empty:
-                pass
-        time.sleep(CHECK_WORK_FREQUENCY)
-    """
