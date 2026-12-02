@@ -1,7 +1,11 @@
+import os
 import sys
-sys.path.insert(0, "./document_evaluation")
-sys.path.insert(0, "./Data Extrapolation")
-sys.path.insert(0, "./mailbot")
+
+# The other modules use paths relative to the repo root, so run from there no matter where this was launched
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(REPO_ROOT)
+for folder in ("document_evaluation", "Data Extrapolation", "mailbot"):
+    sys.path.insert(0, os.path.join(REPO_ROOT, folder))
 
 
 import evaluate
@@ -47,12 +51,16 @@ class work_thread (threading.Thread) :
         transient_form_filepath = self._attachments[0] #TODO  get from email bot
 
         try : 
-            courses_to_evaluate = extrapolator.extrapolate(transient_form_filepath) # Returns only the courses that did not have a listed equivalency on the form
+            courses_to_evaluate = extrapolator.extrapolate(transient_form_filepath) or [] # Returns only the courses that did not have a listed equivalency on the form, None if all did
 
         except Exception : 
             print(f"Failed to process email from {self._outbound_item['sender']}")
             self._outbound_item["content"] = "Unfortunately, we encountered an error processing your course evaluation request."
             return 
+
+        if not courses_to_evaluate : 
+            self._outbound_item["content"] = "Every course on your transient form already lists a UTampa equivalent, so no syllabus evaluation is needed."
+            return
 
         for i, course in enumerate(courses_to_evaluate) : 
             syllabus_file_path = self._attachments[i + 1] # TODO get file from email bot, currently assumes first attachment is transient form and second is the syllabus. 

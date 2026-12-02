@@ -3,9 +3,9 @@ import course
 import transfer_course
 import sys 
 sys.path.insert(0, "./document_evaluation")
-import evaluate
 
-def extrapolate_data (transfer_form : str, show_details : bool) -> dict : 
+
+def extrapolate_data (transfer_form : str, show_details : bool) -> dict :
     if show_details :
         print("Grabbing student data")
 

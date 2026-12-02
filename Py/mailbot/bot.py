@@ -8,6 +8,7 @@ import logging
 import threading
 import contextlib
 import uuid
+import re
 
 from dotenv import load_dotenv
 from email.message import EmailMessage
@@ -15,7 +16,7 @@ from email.utils import parseaddr
 from email.parser import BytesParser
 from email import policy
 
-load_dotenv("mailbot/dotenv.env")
+load_dotenv()
 
 USERNAME = os.getenv("BOT_USERNAME")
 PASSWORD = os.getenv("BOT_PASSWORD")
@@ -24,8 +25,12 @@ NUM_WORKERS = 3
 DRY_RUN = os.getenv("DRY_RUN") == "TRUE"
 FILLER_TEXT = "EMAIL RECIEVED"
 
-ATTACHMENT_FOLDER_PATH = "Data Extrapolation/files/attachments"
+ATTACHMENT_FOLDER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Data Extrapolation", "files", "attachments")
 MAX_ATTACHMENTS : int = 7 # Possible for up to 6 syllabi and 1 transient form
+
+# Real emails only go to these addresses (comma separated in .env); anything else is logged and dropped.
+# Set it to * to send to everyone
+SEND_ALLOWLIST = {a.strip().lower() for a in os.getenv("SEND_ALLOWLIST", "").split(",") if a.strip()}
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(threadName)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -36,43 +41,92 @@ outbound_queue = queue.Queue()
 stop_event = threading.Event()
 
 
+class AttachmentError(Exception):
+	"""A problem with the student's attachments; the message is sent back to them"""
+
+
 def extract_attachments(msg) -> list[str] :
+	os.makedirs(ATTACHMENT_FOLDER_PATH, exist_ok=True)
 	attachments = []
 
-	for attachment in msg.iter_attachments() : 
-		if len(attachments) >= MAX_ATTACHMENTS : 
-			raise Exception(f"Too many attachments supplied, maximum of {MAX_ATTACHMENTS} allowed")
-		
-		filename = attachment.get_filename()
+	try :
+		for attachment in msg.iter_attachments() : 
+			filename = attachment.get_filename()
 
-		if not filename : 
-			continue 
+			if not filename : 
+				continue 
 
-		# Ensure the attachment is a pdf file 
-		if not filename.lower().endswith(".pdf") : 
-			continue
+			# Ensure the attachment is a pdf file 
+			if not filename.lower().endswith(".pdf") : 
+				continue
 
-		file_data = attachment.get_content() 
+			file_data = attachment.get_content() 
 
-		if not isinstance(file_data, bytes) : 
-			continue
+			if not isinstance(file_data, bytes) : 
+				continue
 
-		# Validates file is ACTUALLY a pdf and not renamed to .pdf
-		if not file_data.startswith(b"%PDF-") : 
-			continue
+			# Validates file is ACTUALLY a pdf and not renamed to .pdf
+			if not file_data.startswith(b"%PDF-") : 
+				continue
 
-		safe_filename = os.path.basename(filename.replace("\\", "/"))
+			if len(attachments) >= MAX_ATTACHMENTS : 
+				raise AttachmentError(f"Please attach at most {MAX_ATTACHMENTS} PDFs: your transient form and up to {MAX_ATTACHMENTS - 1} syllabi.")
 
-		unique_filename = f"{uuid.uuid4().hex}_{safe_filename}"
+			# Keep only characters that are safe in filenames on every OS
+			safe_filename = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(filename.replace("\\", "/")))[-100:]
 
-		file_path = os.path.join(ATTACHMENT_FOLDER_PATH, unique_filename)
+			unique_filename = f"{uuid.uuid4().hex}_{safe_filename}"
 
-		with open(file_path, "wb") as f : 
-			f.write(file_data)
+			file_path = os.path.join(ATTACHMENT_FOLDER_PATH, unique_filename)
 
-		attachments.append(file_path)
+			with open(file_path, "wb") as f : 
+				f.write(file_data)
+
+			attachments.append(file_path)
+
+	except BaseException :
+		delete_files(attachments)
+		raise
 
 	return attachments
+
+
+def delete_files(paths) :
+	for path in paths or [] :
+		try :
+			os.remove(path)
+		except OSError :
+			log.warning(f"could not delete temporary file : {path}")
+
+
+def queue_email(raw) :
+	"""Parses an email and queues it for evaluation; attachment problems are replied to directly"""
+
+	try :
+		msg = BytesParser(policy=policy.default).parsebytes(raw)
+		sender = parseaddr(str(msg["From"] or ""))[1]
+		subject = str(msg.get("Subject", "(No Subject)"))
+	except Exception :
+		log.exception("could not parse email")
+		return
+
+	try :
+		attachments = extract_attachments(msg)
+	except AttachmentError as e :
+		outbound_queue.put({"sender" : sender, "subject" : subject, "content" : str(e), "attachments" : []})
+		return
+	except Exception :
+		log.exception(f"could not save attachments from {sender}")
+		outbound_queue.put({"sender" : sender, "subject" : subject, "content" : "Unfortunately, we couldn't read your attachments. Please try sending them again.", "attachments" : []})
+		return
+
+	inbound_queue.put({
+		"msg" : msg,
+		"sender" : sender,
+		"subject" : subject,
+		"attachments" : attachments
+	})
+
 
 def construct_message(recipient, subject, content, attachments=None):
 	"""
@@ -143,23 +197,11 @@ def poll_inbox():
 			if ids:
 				log.info(f"found {len(ids)} unread")
 
-			# make sure we don't read the same thing twice
+			# mark as read first so a bad email can't be retried forever
 			for msg_id in ids:
 				_, msg_data = mail.fetch(msg_id, "(RFC822)")
-				
-				msg = BytesParser(policy=policy.default).parsebytes(msg_data[0][1])
-				attachments = extract_attachments(msg)
-
-				work_item = {
-					"msg" : msg,
-					"sender" : parseaddr(msg["From"])[1],
-					"subject": msg.get("Subject", "(No Subject)"),
-					"attachments" : attachments
-				}
-				inbound_queue.put(work_item)
-
-
 				mail.store(msg_id, "+FLAGS", "\\Seen")
+				queue_email(msg_data[0][1])
 
 		except (imaplib.IMAP4.error, OSError) as e:
 			log.warning(f"imap error, will reconnect: {e}")
@@ -183,17 +225,21 @@ def send_replies():
 		except queue.Empty:
 			continue
 
-		sender = work_item["sender"]
+		sender = work_item.get("sender") or ""
 		try:
-			if not work_item or sender.lower() == (USERNAME or "").lower():
+			if not sender or sender.lower() == (USERNAME or "").lower():
 				continue
 
-			reply = construct_message(sender, "Re: " + (work_item["subject"] or ""), work_item["content"], work_item["attachments"])
+			content = work_item.get("content") or "Unfortunately, we were unable to process your request at this time."
+			reply = construct_message(sender, "Re: " + (work_item.get("subject") or ""), content, work_item.get("attachments"))
 
 			if DRY_RUN:
 				log.info(f"dry run: would reply to {sender}")
 				continue
 
+			if "*" not in SEND_ALLOWLIST and sender.lower() not in SEND_ALLOWLIST:
+				log.info(f"blocked: {sender} is not in SEND_ALLOWLIST, reply not sent")
+				continue
 
 			# only retry once (gmail sucks)
 			for attempt in range(2):
@@ -208,16 +254,12 @@ def send_replies():
 					log.warning(f"send to {sender} failed (attempt {attempt + 1}): {e}")
 					smtp = None
 
-		except queue.Empty : 
-			print("Outbound queue empty")
+		except Exception:
+			log.exception(f"failed to build or send reply to {sender}")
 
 		finally:
 			outbound_queue.task_done()
-			for attachment in work_item["attachments"] : 
-				try : 
-					os.remove(attachment)
-				except :
-					print(f"Warning, could not delete temporary file : {attachment}")
+			delete_files(work_item.get("attachments"))
 
 	if smtp is not None:
 		with contextlib.suppress(smtplib.SMTPException, OSError):
