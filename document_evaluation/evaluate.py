@@ -15,7 +15,7 @@ settings = {
     "maximum_attempts" : 3,
     "context_size" : 32000,
     "model_temperature" : 0, # 0 - 2, lower is more deterministic
-    "top_x" : 10 # The max number of candidates we could send to the model
+    "top_x" : 10 # The max number of candidates we could send to the model TODO
 }
 
 def find_similar_UT_course(new_course, candidates, display_stats = False) -> tuple[str, float] : 
@@ -71,8 +71,6 @@ def find_similar_UT_course(new_course, candidates, display_stats = False) -> tup
         raise ValueError("Model returned invalid equivalency percentage")
 
     return course_title, percent_equivalency
-    #vals : list = response['response'].split(':')
-    #return [vals[0].strip(), float(vals[1].strip()[0:-1])]
 
 def candidacy_test(course_description, display_candidates = False, display_stats = False) -> tuple[str, list[str]] :   
     """Uses tf-idf and cosine similarity to find the most likely candidates, accesses list of candidates from SQLite database"""  
@@ -116,6 +114,7 @@ def candidacy_test(course_description, display_candidates = False, display_stats
     # Calculate similarity scores
     scores = cosine_similarity(new_doc_tfidf, corpus_tfidf).flatten()
     # Now we set a minimum threshold for similarity This threshold is purposefully very low, as even very similar courses will Have a low score due to noise from stop words
+    # TODO implement top_x
     threshold : float = max(scores) * .75
     candidates : list[str] = []
 
@@ -138,7 +137,7 @@ def candidacy_test(course_description, display_candidates = False, display_stats
     return course_description, candidates
 
 
-def evaluate_course(course_description : str, display_stats = False) -> tuple[str, float] | None :    
+def evaluate_course(course_description : str, display_stats = False) -> tuple[str | bool, float | bool] :    
     """Returns most similar course from the candidates database"""
 
     raw_text, candidates = candidacy_test(course_description, True, display_stats)
@@ -191,6 +190,7 @@ def trim_student_submitted_syllabus(syllabus_file_path) :
                 t = page.extract_text()
                 pages.append(t)
 
+            # Trim to just the important paragraphs
             response = ollama.generate(
                     model=settings['ollama_model'],
                     prompt=f"""
@@ -205,6 +205,7 @@ def trim_student_submitted_syllabus(syllabus_file_path) :
                     }
                 )    
 
+            # Cut down on word count to make final evaluation quicker
             final_response = ollama.generate(
                 model=settings['ollama_model'],
                 prompt=f"""
@@ -230,7 +231,7 @@ def trim_student_submitted_syllabus(syllabus_file_path) :
         return e
 
 def evaluate(syllabus_file_path) : 
-    """ All encompassing function that takes in syllabus and returns transfer course"""
+    """ Top level function that takes in syllabus and returns transfer course"""
 
     trimmed_syllabus = trim_student_submitted_syllabus(syllabus_file_path)
 
