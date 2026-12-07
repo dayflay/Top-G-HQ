@@ -26,11 +26,11 @@ DRY_RUN = os.getenv("DRY_RUN") == "TRUE"
 FILLER_TEXT = "EMAIL RECIEVED"
 
 ATTACHMENT_FOLDER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Data Extrapolation", "files", "attachments")
-MAX_ATTACHMENTS : int = 7 # Possible for up to 6 syllabi and 1 transient form
+MAX_ATTACHMENTS : int = 7 # Possible for up to 6 syllabi and 1 transient form (Max in one transient request form)
 
 # Real emails only go to these addresses (comma separated in .env); anything else is logged and dropped.
 # Set it to * to send to everyone
-SEND_ALLOWLIST = {a.strip().lower() for a in os.getenv("SEND_ALLOWLIST", "").split(",") if a.strip()}
+SEND_ALLOWLIST = {a.strip().lower() for a in os.getenv("SEND_ALLOW_LIST", "").split(",") if a.strip()}
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(threadName)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -230,14 +230,14 @@ def send_replies():
 			if not sender or sender.lower() == (USERNAME or "").lower():
 				continue
 
-			content = work_item.get("content") or "Unfortunately, we were unable to process your request at this time."
+			content = work_item.get("content") or "Unfortunately, we were unable to process your request at this time. Please check transient form for accuracy."
 			reply = construct_message(sender, "Re: " + (work_item.get("subject") or ""), content, work_item.get("attachments"))
 
 			if DRY_RUN:
 				log.info(f"dry run: would reply to {sender}")
 				continue
 
-			if "*" not in SEND_ALLOWLIST and sender.lower() not in SEND_ALLOWLIST:
+			if "*" not in SEND_ALLOWLIST and sender.lower()[sender.find("@") + 1::] not in SEND_ALLOWLIST: # Check if the domain is whitelisted
 				log.info(f"blocked: {sender} is not in SEND_ALLOWLIST, reply not sent")
 				continue
 

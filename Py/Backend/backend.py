@@ -55,11 +55,11 @@ class work_thread (threading.Thread) :
 
         except Exception : 
             print(f"Failed to process email from {self._outbound_item['sender']}")
-            self._outbound_item["content"] = "Unfortunately, we encountered an error processing your course evaluation request."
+            self._outbound_item["content"] = "Unfortunately, we encountered an error processing your course evaluation request form. Please check your form for accuracy and try again."
             return 
 
         if not courses_to_evaluate : 
-            self._outbound_item["content"] = "Every course on your transient form already lists a UTampa equivalent, so no syllabus evaluation is needed."
+            self._outbound_item["content"] = "Every course on your transient form already lists a UTampa equivalent, so no syllabus evaluation is needed. We will send your request straight to the chair for approval."
             return
 
         for i, course in enumerate(courses_to_evaluate) : 
@@ -77,13 +77,15 @@ class work_thread (threading.Thread) :
             except Exception : 
                 self._evaluated_courses.append(f"Unfortunately, we failed to evaluate course {course}.")
 
-        self._outbound_item["content"] = "\n\n".join(self._evaluated_courses)
+        self._outbound_item["content"] = "Course Evaluations: " + "\n\n".join(self._evaluated_courses) + "\n This is how your courses were evaluated, we are sending this evaluation to the chair for final approval."
+        
         
     def run(self) : 
         try : 
             self.do_work()
-        except Exception : 
-            self._outbound_item["content"] = "Unfortunately we were unable to process your request at this time"
+        except Exception as e: 
+            print(e)
+            #self._outbound_item["content"] = "Unfortunately we were unable to process your request at this time"
 
         bot.outbound_queue.put(self._outbound_item)
 

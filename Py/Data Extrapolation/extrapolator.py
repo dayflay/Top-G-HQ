@@ -99,10 +99,10 @@ def extrapolate_data (transfer_form : str, show_details : bool) -> dict :
 
 def extrapolate(transient_form_path, show_details = False) : 
     """Takes in transient pdf form and extracts student and class data"""
-    # Test form that is partially filled out to test extrapolator
+
     data = extrapolate_data(transient_form_path, show_details)
-    print("Start")
-    # Printing extrapolated data
+
+     # Printing extrapolated data
     if show_details : 
         print()
         for key in data.keys() : 
