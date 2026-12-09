@@ -50,7 +50,6 @@ def add_data(new_class:tuple) -> None :
 
     conn.commit()
     conn.close()
-    # TODO rebuild vectorizer to reflect updated data
     evaluate.rebuild_course_vectorizer()
 
 def delete_data(course_title) -> None :
@@ -60,5 +59,4 @@ def delete_data(course_title) -> None :
     cursor.execute("DELETE FROM classes WHERE title = ?", (course_title,))
     conn.commit()
     conn.close()
-    # TODO rebuild vectorizer to reflect updated data
     evaluate.rebuild_course_vectorizer()
