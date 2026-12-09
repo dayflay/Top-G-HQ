@@ -69,8 +69,9 @@ function App() {
 
           <p>
             Our review bot checks your transfer paperwork by email and replies
-            automatically. Send everything below in one email so it can review
-            your course.
+            automatically. A course has to be at least 80% similar to a UT
+            course to transfer. Send everything below in one email so it can
+            review your course.
           </p>
 
           <div className="cards">
@@ -117,6 +118,14 @@ function App() {
             and the bot will reply after checking your paperwork. If anything is
             missing it will tell you what to add.
           </p>
+
+          <ul className="send-checklist">
+            <li>Transcript</li>
+            <li>Syllabus</li>
+            <li>Course title</li>
+            <li>Credit hours</li>
+          </ul>
+          <p className="checklist-note">Attach all four before you hit send.</p>
         </section>
 
         <section id="map" className="map-section">
@@ -175,6 +184,14 @@ function App() {
               alt="University of Tampa Spartans logo"
               className="footer-logo"
           />
+          <p>
+            <a
+                href="mailto:Utampacourseapproval@gmail.com"
+                className="email-link"
+            >
+              Utampacourseapproval@gmail.com
+            </a>
+          </p>
           <p>©The University of Tampa</p>
         </footer>
 

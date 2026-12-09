@@ -240,6 +240,28 @@ button:hover {
   color: #ddd;
 }
 
+.send-checklist {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 720px;
+  margin: 28px auto 10px;
+}
+
+.send-checklist li {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.checklist-note {
+  color: #aaa;
+  margin: 0;
+}
+
 .form-section {
   padding: 110px 8% 80px;
   text-align: center;
