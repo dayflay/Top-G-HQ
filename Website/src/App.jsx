@@ -50,18 +50,32 @@ function App() {
           </div>
         </section>
 
-        <section id="about" className="about">
-          <h2>Information</h2>
 
-          <p>
-            When transferring to The University of Tampa, you will need to provide your transcripts, course syllabi, course titles, and credit hours for each class.
-            Most of this information can typically be found within your course syllabi.
-          </p>
-          <p>
-            Providing these materials allows the university to evaluate your previously completed coursework and determine whether you can receive transfer credit and avoid repeating courses you have already taken.
-            Below is a step-by-step guide to help you navigate the process and make transferring credits to UT easier.
-          </p>
+        <section id="about" className="about">
+          <div className="about-content">
+            <span className="about-label">TRANSFER CREDIT GUIDE</span>
+
+            <h2>Information</h2>
+
+            <div className="about-divider"></div>
+
+            <p>
+              When transferring to The University of Tampa, you will need to provide
+              your transcripts, course syllabi, course titles, and credit hours for
+              each class. Most of this information can typically be found within your
+              course syllabi.
+
+              <br /><br />
+
+              Providing these materials allows the university to evaluate your
+              previously completed coursework and determine whether you can receive
+              transfer credit and avoid repeating courses you have already taken.
+              Below is a step-by-step guide to help you navigate the process and make
+              transferring credits to UT easier.
+            </p>
+          </div>
         </section>
+
 
         <section id="instructions" className="instructions">
           <h2>How to Get Your Course Checked</h2>

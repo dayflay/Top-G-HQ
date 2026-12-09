@@ -1,3 +1,4 @@
+
 * {
   margin: 0;
   padding: 0;
@@ -89,13 +90,13 @@ body {
   padding: 110px 24px 64px;
   position: relative;
   background-image:
-    linear-gradient(
-      to bottom,
-      rgba(8, 10, 14, 0.35) 0%,
-      rgba(8, 10, 14, 0.58) 55%,
-      rgba(8, 10, 14, 0.82) 100%
-    ),
-    url("./assets/plant-hall.jpeg");
+          linear-gradient(
+                  to bottom,
+                  rgba(8, 10, 14, 0.35) 0%,
+                  rgba(8, 10, 14, 0.58) 55%,
+                  rgba(8, 10, 14, 0.82) 100%
+          ),
+          url("./assets/plant-hall.jpeg");
   background-size: cover;
   background-position: center 42%;
   background-repeat: no-repeat;
@@ -163,21 +164,70 @@ button:hover {
   }
 }
 
+/* INFORMATION SECTION */
 .about {
-  padding: 110px 8% 80px;
+  padding: 100px 8% 90px;
   text-align: center;
   scroll-margin-top: 70px;
+  background: #111;
+}
+
+.about-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 45px 55px;
+  background: linear-gradient(145deg, #1c1c1c, #161616);
+  border: 1px solid #303030;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+.about-label {
+  display: inline-block;
+  color: #5ba8f5;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
 }
 
 .about h2 {
-  font-size: 36px;
-  margin-bottom: 20px;
+  font-size: clamp(32px, 4vw, 42px);
+  color: white;
+  margin-bottom: 18px;
 }
 
-.about > p {
-  max-width: 650px;
-  margin: 0 auto 50px;
-  color: #aaa;
+.about-divider {
+  width: 65px;
+  height: 4px;
+  background: #00529b;
+  border-radius: 5px;
+  margin: 0 auto 30px;
+}
+
+.about-content p {
+  max-width: 950px;
+  margin: 0 auto;
+  color: #c5c5c5;
+  font-size: 19px;
+  line-height: 1.9;
+  font-weight: normal;
+}
+
+/* INFORMATION MOBILE LAYOUT */
+@media (max-width: 650px) {
+  .about {
+    padding: 65px 20px;
+  }
+
+  .about-content {
+    padding: 30px 22px;
+  }
+
+  .about-content p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
 }
 
 .cards {
@@ -225,7 +275,7 @@ button:hover {
 .instructions .email-note {
   margin-top: 50px;
   margin-bottom: 10px;
-  font-size: 22px
+  font-size: 22px;
 }
 
 .email-note b {
@@ -350,16 +400,6 @@ footer {
   border-radius: 50%;
   background: white;
 }
-
-.about p {
-  font-size: 20px;
-  font-weight: normal;
-  line-height: 1.8;
-  max-width: 1200px;
-  width: 90%;
-  margin: 0 auto;
-}
-
 
 .map-section {
   padding: 60px 5%;
