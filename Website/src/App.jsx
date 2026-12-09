@@ -90,21 +90,21 @@ function App() {
           <div className="cards">
 
             <div className="card">
-              <h3>1. Transcript</h3>
+              <h3><span className="step-num">1.</span> Transcript</h3>
               <p>
                 A transcript from the school where you took the course.
               </p>
             </div>
 
             <div className="card">
-              <h3>2. Course Title</h3>
+              <h3><span className="step-num">2.</span> Course Title</h3>
               <p>
                 The exact course name and code, for example MATH 201 - Calculus II.
               </p>
             </div>
 
             <div className="card">
-              <h3>3. Syllabus</h3>
+              <h3><span className="step-num">3.</span> Syllabus</h3>
               <p>
                 The syllabus from the semester you took the course. This is what
                 gets compared to the UT course.
@@ -112,7 +112,7 @@ function App() {
             </div>
 
             <div className="card">
-              <h3>4. Credit Hours</h3>
+              <h3><span className="step-num">4.</span> Credit Hours</h3>
               <p>
                 How many credit hours the course was worth at your school.
               </p>
