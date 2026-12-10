@@ -50,46 +50,61 @@ function App() {
           </div>
         </section>
 
-        <section id="about" className="about">
-          <h2>Information</h2>
 
-          <p>
-            When transferring to The University of Tampa, you will need to provide your transcripts, course syllabi, course titles, and credit hours for each class.
-            Most of this information can typically be found within your course syllabi.
-          </p>
-          <p>
-            Providing these materials allows the university to evaluate your previously completed coursework and determine whether you can receive transfer credit and avoid repeating courses you have already taken.
-            Below is a step-by-step guide to help you navigate the process and make transferring credits to UT easier.
-          </p>
+        <section id="about" className="about">
+          <div className="about-content">
+            <span className="about-label">TRANSFER CREDIT GUIDE</span>
+
+            <h2>Information</h2>
+
+            <div className="about-divider"></div>
+
+            <p>
+              When transferring to The University of Tampa, you will need to provide
+              your transcripts, course syllabi, course titles, and credit hours for
+              each class. Most of this information can typically be found within your
+              course syllabi.
+
+              <br /><br />
+
+              Providing these materials allows the university to evaluate your
+              previously completed coursework and determine whether you can receive
+              transfer credit and avoid repeating courses you have already taken.
+              Below is a step-by-step guide to help you navigate the process and make
+              transferring credits to UT easier.
+            </p>
+          </div>
         </section>
+
 
         <section id="instructions" className="instructions">
           <h2>How to Get Your Course Checked</h2>
 
           <p>
             Our review bot checks your transfer paperwork by email and replies
-            automatically. Send everything below in one email so it can review
-            your course.
+            automatically. A course has to be at least 80% similar to a UT
+            course to transfer. Send everything below in one email so it can
+            review your course.
           </p>
 
           <div className="cards">
 
             <div className="card">
-              <h3>1. Transcript</h3>
+              <h3><span className="step-num">1.</span> Transcript</h3>
               <p>
                 A transcript from the school where you took the course.
               </p>
             </div>
 
             <div className="card">
-              <h3>2. Course Title</h3>
+              <h3><span className="step-num">2.</span> Course Title</h3>
               <p>
                 The exact course name and code, for example MATH 201 - Calculus II.
               </p>
             </div>
 
             <div className="card">
-              <h3>3. Syllabus</h3>
+              <h3><span className="step-num">3.</span> Syllabus</h3>
               <p>
                 The syllabus from the semester you took the course. This is what
                 gets compared to the UT course.
@@ -97,7 +112,7 @@ function App() {
             </div>
 
             <div className="card">
-              <h3>4. Credit Hours</h3>
+              <h3><span className="step-num">4.</span> Credit Hours</h3>
               <p>
                 How many credit hours the course was worth at your school.
               </p>
@@ -116,6 +131,14 @@ function App() {
             and the bot will reply after checking your paperwork. If anything is
             missing it will tell you what to add.
           </p>
+
+          <ul className="send-checklist">
+            <li>Transcript</li>
+            <li>Syllabus</li>
+            <li>Course title</li>
+            <li>Credit hours</li>
+          </ul>
+          <p className="checklist-note">Attach all four before you hit send.</p>
         </section>
 
         <section id="map" className="map-section">
@@ -318,6 +341,14 @@ function App() {
               alt="University of Tampa Spartans logo"
               className="footer-logo"
           />
+          <p>
+            <a
+                href="mailto:Utampacourseapproval@gmail.com"
+                className="email-link"
+            >
+              Utampacourseapproval@gmail.com
+            </a>
+          </p>
           <p>© The University of Tampa</p>
         </footer>
 
