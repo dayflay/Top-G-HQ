@@ -21,7 +21,7 @@ def extrapolate_data (transfer_form : str, show_details : bool) -> dict :
     # Ensure correct pdf was uploaded by checking number of pages
     # Crude but works for now
     if len(reader.pages) != 2 : 
-        raise Exception("PDF file not of expected length")
+        raise ValueError("PDF file not of expected length")
 
     # Make array of text separated by newlines
     page_text_fields = reader.get_fields() 

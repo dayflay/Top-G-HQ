@@ -9,3 +9,23 @@ What I want to focus on
     Not so good things
         Customer wanted to reduce the email chain length needed for transfer students, and making it easier to track progress in the process
             + We still use an email chain, but the customer does not see until the final approval email is sent to them
+
+
+
+The Interactive map
+    Search by location, able to see all courses that have been transferred in previously
+    Helps the student discover local schools where they can pick up classes over break
+    Showcase : 
+        Say for example a student from maine goes home for the summer
+            - zoom in on maine and show all of the schools and how each has a list of previously transferred courses
+            - focus on how easy it is to use
+
+The email bot
+    Cuts down on administrator workload by only contacting the department chair after all information and a preliminary evaluation has been made
+    Showcase : 
+        prefilled out email that contains an example transfer form and syllabus
+        Send the email on the spot
+        Talk about the benefits of the system while waiting for a response
+
+These two features allow our solution to effectively ease the transfer process for both sides, allowing students to more easily find courses and
+administrators to deal with less hassle. 

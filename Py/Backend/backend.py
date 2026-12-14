@@ -44,19 +44,18 @@ class work_thread (threading.Thread) :
         super().__init__(name=name)
 
     def do_work(self) : 
-        """Work function that takes email as input and ultimately sends response email to sender"""
+        """Work function that takes email as input and sends response email to sender"""
         # Extrapolate pdf
         # Evaluate 
 
-        transient_form_filepath = self._attachments[0] #TODO  get from email bot
+        transient_form_filepath = self._attachments[0] #Start by checking first file, check subsequent files if first is not transient form 
 
-        try : 
-            courses_to_evaluate = extrapolator.extrapolate(transient_form_filepath) or [] # Returns only the courses that did not have a listed equivalency on the form, None if all did
+        for attachment in self._attachments : 
+            try : 
+                courses_to_evaluate = extrapolator.extrapolate(transient_form_filepath) or [] # Returns only the courses that did not have a listed equivalency on the form, None if all did
 
-        except Exception : 
-            print(f"Failed to process email from {self._outbound_item['sender']}")
-            self._outbound_item["content"] = "Unfortunately, we encountered an error processing your course evaluation request form. Please check your form for accuracy and try again."
-            return 
+            except ValueError as e : 
+                print(f"file {attachment} was not transfer form, trying next attachment")
 
         if not courses_to_evaluate : 
             self._outbound_item["content"] = "Every course on your transient form already lists a UTampa equivalent, so no syllabus evaluation is needed. We will send your request straight to the chair for approval."
